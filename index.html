@@ -725,7 +725,7 @@ var b=a.querySelector(".rev-body");if(b)b.insertBefore(d,b.firstChild);}});
 var h="";[5,4,3,2,1].forEach(function(k){var w=t?Math.round(c[k]/t*100):0;h+='<div class="rate-row"><span>'+(k===1?"نجمة":k+" نجوم")+'</span><div class="bar"><span style="width:'+w+'%"></span></div><span class="n">'+c[k]+'</span></div>'});
 document.getElementById("rateRows").innerHTML=h;
 if(!t){document.getElementById("rateEmpty").hidden=false}else{var av=document.getElementById("rateAvg");av.hidden=false;av.innerHTML='<b>'+(sum/t).toFixed(1)+'</b><span>من 5 ('+t+' تقييم)</span>'}};window.__rate();
-var API="__API__";
+var API="https://script.google.com/macros/s/AKfycbzDycb6TyEKwYgHml1rcQ-kWX5Bq_qGqeTm2uUVcygqt0NhG1l1Rzbz4_H3NFEOFjVAaQ/exec";
 function sendReview(e){e.preventDefault();var f=e.target;
 var btn=f.querySelector(".btn-send");if(btn.disabled)return false;
 var name=f.name.value.trim(),two=f.nameMode.value==="two";
@@ -762,7 +762,7 @@ document.addEventListener("click",function(e){if(p.classList.contains("open")&&!
 r.addEventListener("click",function(){open(false)});
 })();</script>
 <script>(function(){
-var K="tb_my_review",API="__API__";
+var K="tb_my_review",API="https://script.google.com/macros/s/AKfycbzDycb6TyEKwYgHml1rcQ-kWX5Bq_qGqeTm2uUVcygqt0NhG1l1Rzbz4_H3NFEOFjVAaQ/exec";
 function el(n,c,x){var e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function grid(){return document.querySelector("#reviews .rev-grid")}
 function render(o){var g=grid();if(!g||!o)return;var old=document.getElementById("myRev");if(old)old.remove();
@@ -786,4 +786,4 @@ g.insertBefore(a,mine||null)});
 if(window.__rate)window.__rate()}).catch(function(){})}
 })();</script>
 </body>
-  </html>
+      </html>
