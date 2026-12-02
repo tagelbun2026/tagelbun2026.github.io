@@ -371,6 +371,10 @@
 .hero-mark{flex-direction:column;align-items:center;gap:22px}.hero-mark .cup{position:relative;width:clamp(220px,24vw,330px);height:auto;aspect-ratio:500/534;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.28);border:3px solid rgba(255,255,255,.14);object-fit:cover}.hero-inner{position:relative;z-index:2}.bean-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}.bn{position:absolute;display:block;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}@media (max-width:760px){.hero-mark .cup{width:min(66vw,260px)}.bn{zoom:.6}}
   .pay-box{max-width:640px;margin:30px auto 0;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:18px 20px;text-align:center}.pay-box h3{margin:0 0 12px;font-size:1.15rem;color:var(--brown)}.pay-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.pay-list li{background:var(--cream-2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--brown);font-size:.95rem}
 .srch-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(84,50,5,.22);background:#fdfaf5;color:var(--brown);cursor:pointer;flex:none;padding:0;transition:background .18s,color .18s}.srch-btn:hover,.srch-btn:focus-visible{background:var(--brown);color:#fff}.srch-btn svg{width:20px;height:20px}.header-inner{gap:12px}.srch-panel{position:fixed;inset-inline:0;top:76px;z-index:60;display:none;padding:0 14px}.srch-panel.open{display:block}.srch-box{max-width:640px;margin:10px auto 0;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;box-shadow:0 22px 50px rgba(58,34,3,.22);padding:14px}.srch-box form{display:flex;gap:8px}.srch-in{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:12px 14px;border:1.5px solid rgba(84,50,5,.25);border-radius:12px;background:var(--cream);color:var(--brown);direction:rtl}.srch-in:focus{outline:3px solid var(--gold);outline-offset:0}.srch-x{flex:none;width:44px;border:0;border-radius:12px;background:var(--cream-2);color:var(--brown);font-size:1.3rem;cursor:pointer}.srch-res{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-height:55vh;overflow:auto}.srch-res a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--brown);background:var(--cream);border:1px solid var(--line);font-weight:700}.srch-res a:hover,.srch-res a:focus-visible{background:var(--brown);color:#fff}.srch-res small{font-weight:400;opacity:.75;font-size:.82rem;flex:none}.srch-none{padding:12px 6px 4px;color:var(--muted);text-align:center;font-size:.95rem}.srch-none a{color:#1a8f4a;font-weight:700}.pcard{scroll-margin-top:96px}.pcard:target{box-shadow:0 0 0 3px var(--gold),0 18px 44px rgba(58,34,3,.12)}@media (max-width:760px){.srch-panel{top:64px}}
+  .rev.mine{border:2px dashed var(--gold);background:#fffaf0}
+  .rev.mine .tag{display:inline-block;font-size:.8rem;color:#7a5a18;background:rgba(201,154,78,.2);border-radius:999px;padding:3px 12px;margin:0 0 6px}
+  .rev.mine .note{margin:6px 0 0;font-size:.82rem;color:#7a6a58;line-height:1.7}
+  .rev.mine .del{background:none;border:0;color:#9a3b2b;font:inherit;font-size:.85rem;cursor:pointer;padding:6px 0;text-decoration:underline}
 </style>
 <style>.why-intro{font-size:1.12rem;line-height:2;max-width:640px;margin-inline:auto;color:#4a2a05}.why-intro strong{color:#9a6a2a}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"تاج البن","url":"https://tagelbun2026.github.io/","description":"بن تركي محمص ومطحون طازة قبل التسليم، من المنوفية وتوصيل لكل محافظات مصر.","foundingDate":"2026-04","address":{"@type":"PostalAddress","addressRegion":"المنوفية","addressCountry":"EG"},"areaServed":{"@type":"Country","name":"مصر"},"sameAs":["https://www.instagram.com/tagelbun","https://www.tiktok.com/@tag_elbun"]}</script></head>
 <body>
@@ -515,6 +519,7 @@
       <form class="rev-form" id="revForm" onsubmit="return sendReview(event)">
         <h3>جرّبت تاج البن؟ اكتب رأيك</h3>
         <p class="hint">شكرًا إنك جرّبت تاج البن. رأيك يهمنا.</p>
+        <div aria-hidden="true" style="position:absolute;top:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <label for="rvName">اسمك</label>
         <input id="rvName" name="name" required maxlength="40" autocomplete="given-name">
         <fieldset>
@@ -534,9 +539,9 @@
         </fieldset>
         <label for="rvText">رأيك في القهوة</label>
         <textarea id="rvText" name="text" required maxlength="600"></textarea>
-        <label class="opt" style="margin-top:14px"><input type="checkbox" name="hasPhoto" value="1"> عايز تضيف صورة؟ (اختياري) ابعتها في نفس محادثة الواتساب بعد ما الرسالة تفتح</label>
-        <button class="btn-send" type="submit">ابعت رأيك على واتساب</button>
-        <p class="note">شكرًا ليك! رقمك بيظهر مخفي جزئيًا (زي 0105***95)، ومش بنعرضه كامل أبدًا.</p>
+        <label class="opt" style="margin-top:14px"><input type="checkbox" name="hasPhoto" value="1"> عايز تضيف صورة؟ (اختياري) هيفتح واتساب بعد الإرسال وتبعتها فيه</label>
+        <button class="btn-send" type="submit">ابعت رأيك</button>
+        <p class="note">شكرًا ليك! رقمك مش بيظهر على الموقع خالص. رأيك بيوصل لتاج البن وبيظهر للكل بعد موافقتنا عليه، لأن الموقع شغال على منصة مجانية بتطلب موافقتنا عشان تنشره.</p>
       </form>
     </div>
   </section>
@@ -713,18 +718,31 @@
 
 <script>
 
-(function(){var rv=document.querySelectorAll("#reviews article.rev[data-stars]");var c={5:0,4:0,3:0,2:0,1:0},t=0,sum=0;
+window.__rate=function(){Array.prototype.forEach.call(document.querySelectorAll("#reviews .rev .stars"),function(x){x.remove()});var rv=document.querySelectorAll("#reviews article.rev[data-stars]");var c={5:0,4:0,3:0,2:0,1:0},t=0,sum=0;
 rv.forEach(function(a){var k=+a.getAttribute("data-stars");if(k>=1&&k<=5){c[k]++;t++;sum+=k;
 var d=document.createElement("span");d.className="stars";d.setAttribute("aria-label",k+" من 5");d.innerHTML=[1,2,3,4,5].map(function(i){return '<i class="'+(i<=k?"on":"")+'">★</i>'}).join("");
 var b=a.querySelector(".rev-body");if(b)b.insertBefore(d,b.firstChild);}});
 var h="";[5,4,3,2,1].forEach(function(k){var w=t?Math.round(c[k]/t*100):0;h+='<div class="rate-row"><span>'+(k===1?"نجمة":k+" نجوم")+'</span><div class="bar"><span style="width:'+w+'%"></span></div><span class="n">'+c[k]+'</span></div>'});
 document.getElementById("rateRows").innerHTML=h;
-if(!t){document.getElementById("rateEmpty").hidden=false}else{var av=document.getElementById("rateAvg");av.hidden=false;av.innerHTML='<b>'+(sum/t).toFixed(1)+'</b><span>من 5 ('+t+' تقييم)</span>'}})();
+if(!t){document.getElementById("rateEmpty").hidden=false}else{var av=document.getElementById("rateAvg");av.hidden=false;av.innerHTML='<b>'+(sum/t).toFixed(1)+'</b><span>من 5 ('+t+' تقييم)</span>'}};window.__rate();
+var API="__API__";
 function sendReview(e){e.preventDefault();var f=e.target;
+var btn=f.querySelector(".btn-send");if(btn.disabled)return false;
 var name=f.name.value.trim(),two=f.nameMode.value==="two";
 var shown=two?Array.from(name).slice(0,2).join("")+"***":name;
-var m="رأيي في تاج البن:\nالتقييم: "+f.stars.value+" من 5\n"+f.text.value.trim()+"\n\nالاسم: "+name+"\nالاسم اللي يظهر: "+shown+"\nالموبايل: "+f.phone.value.trim()+(f.hasPhoto.checked?"\n\nهبعت صورة في الرسالة اللي بعد دي":"")+"\n\n(موافق/ة إن رأيي يظهر على الموقع باسم: "+shown+" ورقمي مخفي جزئيًا)";
-window.open("https://wa.me/201503345193?text="+encodeURIComponent(m),"_blank","noopener");return false;}
+var body=new URLSearchParams();body.set("name",name);body.set("shown",shown);body.set("stars",f.stars.value);body.set("text",f.text.value.trim());body.set("phone",f.phone.value.trim());body.set("website",f.website?f.website.value:"");
+var txt=f.text.value.trim(),st=f.stars.value,photo=f.hasPhoto.checked,ph=f.phone.value.trim();
+btn.disabled=true;var old=btn.textContent;btn.textContent="بنبعت...";
+fetch(API,{method:"POST",mode:"no-cors",body:body}).then(function(){
+try{saveMine(shown,st,txt)}catch(x){}
+f.reset();btn.disabled=false;btn.textContent=old;
+if(photo){window.open("https://wa.me/201503345193?text="+encodeURIComponent("بعت رأيي على الموقع وهبعتلكم صورة معاه. اسمي: "+name),"_blank","noopener")}
+}).catch(function(){
+btn.disabled=false;btn.textContent=old;
+var m="رأيي في تاج البن:\nالتقييم: "+st+" من 5\n"+txt+"\n\nالاسم: "+name+"\nالاسم اللي يظهر: "+shown+"\nالموبايل: "+ph+"\n\n(موافق/ة إن رأيي يظهر على الموقع باسم: "+shown+" ورقمي مخفي جزئيًا)";
+window.open("https://wa.me/201503345193?text="+encodeURIComponent(m),"_blank","noopener");
+});
+return false;}
 </script>
 <script>(function(){var D=[["تحميص فاتح", "تحميص", "roast-light.html", "فاتح خفيف بني فاتح light"], ["توليفة اسبيشيال فاتح", "تحميص فاتح", "roast-light.html#light-0", "اسبيشيال سبيشيال سبشيال special فاتح ريو حبشي اندونيسي"], ["توليفة تاج فاتح", "تحميص فاتح", "roast-light.html#light-1", "تاج فاتح سانتوس كولومبي حبشي"], ["تحميص وسط", "تحميص", "roast-medium.html", "وسط متوسط بني متوسط medium"], ["توليفة العميد المصري", "تحميص وسط", "roast-medium.html#medium-0", "عميد العميد كويتي الكويتي مصري وسط"], ["توليفة البرازيلي", "تحميص وسط", "roast-medium.html#medium-1", "برازيلي برازيل سانتوس ريو وسط"], ["توليفة البن الكولومبي VIP", "تحميص وسط", "roast-medium.html#medium-2", "كولومبي كولومبيا vip فيب وسط هندي ارابيكا"], ["تحميص غامق", "تحميص", "roast-dark.html", "غامق غامج اسود dark"], ["توليفة البن الغامق", "تحميص غامق", "roast-dark.html#dark-0", "غامق كولومبي هندي"], ["نسكافيه بلاك عالي الجودة", "منتجات أخرى", "other-products.html#nescafe", "نسكافيه نسكافية نسكافي نسكفيه nescafe بلاك black اسباني"], ["نسكافيه جولد VIP", "منتجات أخرى", "other-products.html#gold", "نسكافيه نسكافية نسكافي nescafe جولد gold vip"], ["كوفي ميكس 2 في 1", "منتجات أخرى", "other-products.html#mix2", "كوفي ميكس mix coffee 2 في 1 اتنين ثنائي 2in1"], ["كوفي ميكس 3 في 1", "منتجات أخرى", "other-products.html#mix3", "كوفي ميكس mix coffee 3 في 1 تلاتة ثلاثي 3in1"], ["القهوة الفرنساوي", "منتجات أخرى", "other-products.html#french", "فرنساوي فرنسي فرنسية french لبن بودر قهوه"], ["قهوة بندق قطع", "منتجات أخرى", "other-products.html#hazelnut", "بندق hazelnut فليفر قطع قهوه"]];
 function nz(s){return String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[^a-z0-9\u0621-\u064A ]+/g," ").trim()}
@@ -743,5 +761,29 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")open(false)}
 document.addEventListener("click",function(e){if(p.classList.contains("open")&&!p.contains(e.target)&&!b.contains(e.target))open(false)});
 r.addEventListener("click",function(){open(false)});
 })();</script>
+<script>(function(){
+var K="tb_my_review",API="__API__";
+function el(n,c,x){var e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function grid(){return document.querySelector("#reviews .rev-grid")}
+function render(o){var g=grid();if(!g||!o)return;var old=document.getElementById("myRev");if(old)old.remove();
+var a=el("article","rev mine");a.id="myRev";var b=el("div","rev-body");
+b.appendChild(el("span","tag","رأيك اللي لسه كاتبه"));
+var s=el("span","stars");s.setAttribute("aria-label",o.s+" من 5");s.innerHTML=[1,2,3,4,5].map(function(i){return '<i class="'+(i<=+o.s?"on":"")+'">\u2605</i>'}).join("");b.appendChild(s);
+b.appendChild(el("p","txt",o.t));
+var w=el("div","who");w.appendChild(el("span","av"));var nm=el("span",null,o.n);nm.dir="ltr";w.appendChild(nm);b.appendChild(w);
+b.appendChild(el("p","note","رأيك اتبعت لتاج البن. ده ظاهر ليك إنت بس على الجهاز ده، وبيظهر للكل بعد موافقتنا عليه، لأن الموقع على منصة مجانية بتطلب موافقتنا عشان تنشره."));
+var d=el("button","del","امسح من عندي");d.type="button";d.onclick=function(){try{localStorage.removeItem(K)}catch(x){}a.remove()};
+b.appendChild(d);a.appendChild(b);g.appendChild(a)}
+window.saveMine=function(n,s,t){var o={n:n,s:s,t:t};try{localStorage.setItem(K,JSON.stringify(o))}catch(x){}render(o);var e=document.getElementById("myRev");if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth",block:"center"})};
+try{var r=localStorage.getItem(K);if(r)render(JSON.parse(r))}catch(x){}
+// approved reviews from the Sheet
+if(API&&API.indexOf("http")===0){fetch(API).then(function(r){return r.json()}).then(function(d){
+if(!d||!d.ok||!d.reviews)return;var g=grid();if(!g)return;var mine=document.getElementById("myRev");
+d.reviews.slice(0,60).forEach(function(v){var s=+v.s;if(!(s>=1&&s<=5)||!v.t)return;
+var a=el("article","rev");a.setAttribute("data-stars",String(s));var b=el("div","rev-body");
+b.appendChild(el("p","txt",String(v.t)));var w=el("div","who");w.appendChild(el("span","av"));var nm=el("span",null,String(v.n));nm.dir="ltr";w.appendChild(nm);b.appendChild(w);a.appendChild(b);
+g.insertBefore(a,mine||null)});
+if(window.__rate)window.__rate()}).catch(function(){})}
+})();</script>
 </body>
-      </html>
+  </html>
