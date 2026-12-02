@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منتجات أخرى | تاج البن</title>
+<title>نسكافيه وكوفي ميكس | تاج البن</title>
 <meta name="description" content="بن تركي محمص ومطحون طازة قبل التسليم، وتوصيل لحد باب البيت في كل محافظات مصر. اطلب على واتساب.">
 <meta name="theme-color" content="#543205">
 <meta property="og:type" content="website">
@@ -237,11 +237,7 @@
   .roast-card h3{margin:16px 0 4px;font-size:1.42rem;color:var(--brown);font-weight:700}
   .roast-line{margin:0;color:var(--muted);font-size:.95rem}
   .roast-other{border-style:dashed;border-top-style:dashed;justify-content:center;background:transparent;box-shadow:none;min-height:150px}
-  .roast-other h3{margin:0 0 12px;color:var(--brown)}
-  .other-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-  .other-list a{color:#9a6a2a;font-weight:700;text-decoration:none}
-  .other-list a:hover{text-decoration:underline}
-  .roast-other{min-height:0}
+  .roast-other h3{margin:0;color:var(--muted)}
   .roast-link{color:inherit;text-decoration:none}
   .blend-link{margin-top:10px;font-weight:700;font-size:.92rem;color:#9a6a2a;text-decoration:none}
   .blend-link:hover{text-decoration:underline}
@@ -304,6 +300,40 @@
     *{transition:none!important;animation:none!important}
     html{scroll-behavior:auto}
   }
+
+  /* pricing cards */
+  .blend-grid{max-width:1040px;gap:28px}
+  .blend-grid.one{grid-template-columns:1fr;max-width:620px}
+  .pcard{scroll-margin-top:90px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--radius);padding:34px 32px;box-shadow:0 18px 44px rgba(58,34,3,.09);text-align:right;display:flex;flex-direction:column;gap:22px;min-height:0;align-items:stretch;justify-content:flex-start}
+  .pcard h3{margin:0;font-size:1.5rem;color:var(--brown);font-weight:700}
+  .blend-grid.three{max-width:1140px;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pcard .desc{margin:-10px 0 0;color:var(--muted);font-size:.95rem;line-height:1.8}
+  .vip{display:inline-block;margin-inline-start:10px;vertical-align:middle;padding:2px 12px;border-radius:999px;background:var(--gold);color:var(--brown-deep);font-size:.78rem;font-weight:700;letter-spacing:.08em}
+  @media (max-width:1000px){.blend-grid.three{grid-template-columns:1fr;max-width:620px}}
+  .opt-label{margin:0 0 10px;font-size:.88rem;font-weight:700;color:#9a6a2a}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+  .opt span{display:block;text-align:center;padding:14px 10px;border-radius:14px;border:1.5px solid rgba(84,50,5,.22);background:var(--cream);font-weight:700;color:var(--brown);transition:all .15s ease}
+  .opt input:checked+span{background:var(--brown);color:#fff;border-color:var(--brown);box-shadow:0 8px 20px rgba(58,34,3,.22)}
+  .opt input:focus-visible+span{outline:3px solid var(--gold)}
+  .price-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+  .price-row small{color:var(--muted);font-size:.9rem}
+  .price{font-size:2.3rem;font-weight:700;color:var(--brown);line-height:1.2}
+  .price b{font-size:1.05rem;font-weight:700;margin-inline-start:6px;color:var(--muted)}
+  .pcard .btn{width:100%}
+  @media (max-width:900px){.blend-grid{grid-template-columns:1fr}.pcard{padding:28px 20px}}
+
+  .ship-note{margin:10px 0 0;font-size:.88rem;line-height:1.8;color:var(--muted);text-align:center}
+  .ship-note a{color:#1a8f4a;font-weight:700;text-decoration:underline}
+  .ship-box{max-width:640px;margin:30px auto 0;background:var(--cream-2);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+  .ship-box .ship-note{margin:0;font-size:.98rem;color:#3d2c1b}
+  .blend-grid.four{max-width:1240px;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pcard .ph{aspect-ratio:4/3;border:2px dashed rgba(84,50,5,.25);border-radius:14px;background:var(--cream-2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem}
+  .blend-grid.four .pcard{padding:24px 20px;gap:18px}.blend-grid.four .pcard h3{font-size:1.25rem;line-height:1.5}.blend-grid.four .price{font-size:2rem}.blend-grid.four .opt span{padding:12px 6px}
+  @media (max-width:1100px){.blend-grid.four{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.blend-grid.four{grid-template-columns:1fr}}
+  .blend-grid.soon{max-width:620px;margin-top:26px;grid-template-columns:1fr 1fr}.blend-grid.soon .blend-card{text-decoration:none;color:var(--muted);min-height:100px}.blend-grid.soon b{color:var(--brown)}@media (max-width:620px){.blend-grid.soon{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -336,11 +366,84 @@
     <div class="wrap">
       <a class="back-link" href="index.html#products">→ كل المنتجات</a>
       <div class="head">
-        <p class="eyebrow">المنتجات</p>
-        <h2>منتجات أخرى</h2>
-        
+        <p class="eyebrow">منتجات أخرى</p>
+        <h2>نسكافيه وكوفي ميكس</h2>
+        <p class="sub">اختار الوزن واطلب على واتساب.</p>
       </div>
-      <div class="blend-grid"><a class="blend-card" href="nescafe.html" style="text-decoration:none"><strong style="color:var(--brown);font-size:1.3rem">النسكافيهات</strong></a><a class="blend-card" href="french-coffee.html" style="text-decoration:none"><strong style="color:var(--brown);font-size:1.3rem">القهوة الفرنساوي</strong></a><a class="blend-card" href="hazelnut.html" style="text-decoration:none"><strong style="color:var(--brown);font-size:1.3rem">البندق</strong></a></div>
+      <div class="blend-grid four">
+        <div class="pcard" id="nescafe" data-k="0">
+          <div class="ph" role="img" aria-label="صورة المنتج قريبًا"><span>صورة المنتج قريبًا</span></div>
+          <h3>نسكافيه بلاك عالي الجودة</h3>
+          <p class="desc">مستورد اسباني بيور 100%</p>
+          <div><p class="opt-label">الوزن</p><div class="opts">
+            <label class="opt"><input type="radio" name="w0" value="125" checked><span>125 جرام</span></label>
+            <label class="opt"><input type="radio" name="w0" value="250"><span>250 جرام</span></label>
+          </div></div>
+          <div class="price-row"><small>السعر</small><div class="price"><span class="price-n" aria-live="polite">130</span><b>جنيه</b></div></div>
+          <a class="btn btn-wa order" href="https://wa.me/201503345193" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.5c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.6.9 1-3.5-.2-.4c-.9-1.5-1.4-3.2-1.4-5 0-5.2 4.2-9.4 9.4-9.4 2.5 0 4.9 1 6.6 2.8 1.8 1.7 2.8 4.1 2.8 6.6 0 5.2-4.2 9.5-9.5 9.5M12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4C18.2 1.2 15.2 0 12 0"/></svg>اطلب على واتساب</a>
+          <p class="ship-note">مصاريف الشحن والتوصيل بتتحدد على حسب مكانك. <a href="https://wa.me/201503345193?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D8%B5%D8%A7%D8%B1%D9%8A%D9%81%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%AA%D9%8A" target="_blank" rel="noopener">كلمنا على الواتساب</a> نقولك المصاريف بالظبط لمحافظتك.</p>
+        </div>
+        <div class="pcard" id="gold" data-k="1">
+          <div class="ph" role="img" aria-label="صورة المنتج قريبًا"><span>صورة المنتج قريبًا</span></div>
+          <h3>نسكافيه جولد VIP</h3>
+          <p class="desc">أعلى جودة متوفرة في السوق</p>
+          <div><p class="opt-label">الوزن</p><div class="opts">
+            <label class="opt"><input type="radio" name="w1" value="100" checked><span>100 جرام</span></label>
+            <label class="opt"><input type="radio" name="w1" value="200"><span>200 جرام</span></label>
+          </div></div>
+          <div class="price-row"><small>السعر</small><div class="price"><span class="price-n" aria-live="polite">155</span><b>جنيه</b></div></div>
+          <a class="btn btn-wa order" href="https://wa.me/201503345193" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.5c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.6.9 1-3.5-.2-.4c-.9-1.5-1.4-3.2-1.4-5 0-5.2 4.2-9.4 9.4-9.4 2.5 0 4.9 1 6.6 2.8 1.8 1.7 2.8 4.1 2.8 6.6 0 5.2-4.2 9.5-9.5 9.5M12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4C18.2 1.2 15.2 0 12 0"/></svg>اطلب على واتساب</a>
+          <p class="ship-note">مصاريف الشحن والتوصيل بتتحدد على حسب مكانك. <a href="https://wa.me/201503345193?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D8%B5%D8%A7%D8%B1%D9%8A%D9%81%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%AA%D9%8A" target="_blank" rel="noopener">كلمنا على الواتساب</a> نقولك المصاريف بالظبط لمحافظتك.</p>
+        </div>
+        <div class="pcard" id="mix2" data-k="2">
+          <div class="ph" role="img" aria-label="صورة المنتج قريبًا"><span>صورة المنتج قريبًا</span></div>
+          <h3>كوفي ميكس 2 في 1 عالي الجودة</h3>
+          
+          <div><p class="opt-label">الوزن</p><div class="opts">
+            <label class="opt"><input type="radio" name="w2" value="125" checked><span>125 جرام</span></label>
+            <label class="opt"><input type="radio" name="w2" value="250"><span>250 جرام</span></label>
+          </div></div>
+          <div class="price-row"><small>السعر</small><div class="price"><span class="price-n" aria-live="polite">90</span><b>جنيه</b></div></div>
+          <a class="btn btn-wa order" href="https://wa.me/201503345193" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.5c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.6.9 1-3.5-.2-.4c-.9-1.5-1.4-3.2-1.4-5 0-5.2 4.2-9.4 9.4-9.4 2.5 0 4.9 1 6.6 2.8 1.8 1.7 2.8 4.1 2.8 6.6 0 5.2-4.2 9.5-9.5 9.5M12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4C18.2 1.2 15.2 0 12 0"/></svg>اطلب على واتساب</a>
+          <p class="ship-note">مصاريف الشحن والتوصيل بتتحدد على حسب مكانك. <a href="https://wa.me/201503345193?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D8%B5%D8%A7%D8%B1%D9%8A%D9%81%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%AA%D9%8A" target="_blank" rel="noopener">كلمنا على الواتساب</a> نقولك المصاريف بالظبط لمحافظتك.</p>
+        </div>
+        <div class="pcard" id="mix3" data-k="3">
+          <div class="ph" role="img" aria-label="صورة المنتج قريبًا"><span>صورة المنتج قريبًا</span></div>
+          <h3>كوفي ميكس 3 في 1</h3>
+          <p class="desc">جودة ممتازة</p>
+          <div><p class="opt-label">الوزن</p><div class="opts">
+            <label class="opt"><input type="radio" name="w3" value="125" checked><span>125 جرام</span></label>
+            <label class="opt"><input type="radio" name="w3" value="250"><span>250 جرام</span></label>
+          </div></div>
+          <div class="price-row"><small>السعر</small><div class="price"><span class="price-n" aria-live="polite">95</span><b>جنيه</b></div></div>
+          <a class="btn btn-wa order" href="https://wa.me/201503345193" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.5c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.6.9 1-3.5-.2-.4c-.9-1.5-1.4-3.2-1.4-5 0-5.2 4.2-9.4 9.4-9.4 2.5 0 4.9 1 6.6 2.8 1.8 1.7 2.8 4.1 2.8 6.6 0 5.2-4.2 9.5-9.5 9.5M12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4C18.2 1.2 15.2 0 12 0"/></svg>اطلب على واتساب</a>
+          <p class="ship-note">مصاريف الشحن والتوصيل بتتحدد على حسب مكانك. <a href="https://wa.me/201503345193?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D8%B5%D8%A7%D8%B1%D9%8A%D9%81%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%AA%D9%8A" target="_blank" rel="noopener">كلمنا على الواتساب</a> نقولك المصاريف بالظبط لمحافظتك.</p>
+        </div>
+        <div class="pcard" id="french" data-k="4">
+          <div class="ph" role="img" aria-label="صورة المنتج قريبًا"><span>صورة المنتج قريبًا</span></div>
+          <h3>القهوة الفرنساوي</h3>
+          <p class="desc">معمولة من حبوب البن البرازيلي مع نسبة من اللبن البودر لتكون ذات طعم يفوق الخيال، تركيز البن بيكون عالي.</p>
+          <div><p class="opt-label">الوزن</p><div class="opts">
+            <label class="opt"><input type="radio" name="w4" value="125" checked><span>125 جرام</span></label>
+            <label class="opt"><input type="radio" name="w4" value="250"><span>250 جرام</span></label>
+          </div></div>
+          <div class="price-row"><small>السعر</small><div class="price"><span class="price-n" aria-live="polite">95</span><b>جنيه</b></div></div>
+          <a class="btn btn-wa order" href="https://wa.me/201503345193" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.5c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.6.9 1-3.5-.2-.4c-.9-1.5-1.4-3.2-1.4-5 0-5.2 4.2-9.4 9.4-9.4 2.5 0 4.9 1 6.6 2.8 1.8 1.7 2.8 4.1 2.8 6.6 0 5.2-4.2 9.5-9.5 9.5M12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4C18.2 1.2 15.2 0 12 0"/></svg>اطلب على واتساب</a>
+          <p class="ship-note">مصاريف الشحن والتوصيل بتتحدد على حسب مكانك. <a href="https://wa.me/201503345193?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D8%B5%D8%A7%D8%B1%D9%8A%D9%81%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%AA%D9%8A" target="_blank" rel="noopener">كلمنا على الواتساب</a> نقولك المصاريف بالظبط لمحافظتك.</p>
+        </div>
+        <div class="pcard" id="hazelnut" data-k="5">
+          <div class="ph" role="img" aria-label="صورة المنتج قريبًا"><span>صورة المنتج قريبًا</span></div>
+          <h3>قهوة بندق قطع</h3>
+          <p class="desc">معمولة من حبوب البن البرازيلي مع نسبة صغيرة من اللبن البودر وفليفر البندق، القطع المتكسرة فيها لتعطي نكهة البندق القوية مع طعم البن البرازيلي الخطير.</p>
+          <div><p class="opt-label">الوزن</p><div class="opts">
+            <label class="opt"><input type="radio" name="w5" value="125" checked><span>125 جرام</span></label>
+            <label class="opt"><input type="radio" name="w5" value="250"><span>250 جرام</span></label>
+          </div></div>
+          <div class="price-row"><small>السعر</small><div class="price"><span class="price-n" aria-live="polite">100</span><b>جنيه</b></div></div>
+          <a class="btn btn-wa order" href="https://wa.me/201503345193" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.5c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.6.9 1-3.5-.2-.4c-.9-1.5-1.4-3.2-1.4-5 0-5.2 4.2-9.4 9.4-9.4 2.5 0 4.9 1 6.6 2.8 1.8 1.7 2.8 4.1 2.8 6.6 0 5.2-4.2 9.5-9.5 9.5M12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4C18.2 1.2 15.2 0 12 0"/></svg>اطلب على واتساب</a>
+          <p class="ship-note">مصاريف الشحن والتوصيل بتتحدد على حسب مكانك. <a href="https://wa.me/201503345193?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D8%B5%D8%A7%D8%B1%D9%8A%D9%81%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%AA%D9%8A" target="_blank" rel="noopener">كلمنا على الواتساب</a> نقولك المصاريف بالظبط لمحافظتك.</p>
+        </div>
+        </div>
     </div>
   </section>
 </main>
@@ -354,9 +457,6 @@
         </div>
         <p class="tagline">أجود أنواع البن التركي. محمص ومطحون طازة قبل التسليم، وتوصيل لكل محافظات مصر.</p>
         <div class="social">
-          <a href="https://www.facebook.com/tagelbun2026/" target="_blank" rel="noopener" aria-label="فيسبوك">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>
-          </a>
           <a href="https://www.instagram.com/tagelbun" target="_blank" rel="noopener" aria-label="انستجرام">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
           </a>
@@ -411,12 +511,29 @@
   "telephone": "+201050513395",
   "areaServed": {"@type": "Country", "name": "Egypt"},
   "sameAs": [
-    "https://www.facebook.com/tagelbun2026/",
     "https://www.instagram.com/tagelbun",
     "https://www.tiktok.com/@tag_elbun"
   ]
 }
 </script>
 
+
+<script>
+(function(){
+  var W={0:['125','250'],1:['100','200'],2:['125','250'],3:['125','250'],4:['125','250'],5:['125','250']};var P={0:[130,255],1:[155,310],2:[90,180],3:[95,190],4:[95,190],5:[100,200]};
+  document.querySelectorAll('.pcard').forEach(function(c){
+    var k=c.getAttribute('data-k'),d=P[k],name=c.querySelector('h3').textContent;
+    var pr=c.querySelector('.price-n'),btn=c.querySelector('.order');
+    function upd(){
+      var w=c.querySelector('input[name="w'+k+'"]:checked').value;
+      var ws=W[k];var p=d[w==ws[0]?0:1];
+      pr.textContent=p;
+      var msg='عايز أطلب '+name+' - '+w+' جرام (السعر '+p+' جنيه)';
+      btn.href='https://wa.me/201503345193?text='+encodeURIComponent(msg);
+    }
+    c.addEventListener('change',upd);upd();
+  });
+})();
+</script>
 </body>
 </html>
