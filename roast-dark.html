@@ -330,7 +330,18 @@
   .ship-box .ship-note{margin:0;font-size:.98rem;color:#3d2c1b}
 .srch-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(84,50,5,.22);background:#fdfaf5;color:var(--brown);cursor:pointer;flex:none;padding:0;transition:background .18s,color .18s}.srch-btn:hover,.srch-btn:focus-visible{background:var(--brown);color:#fff}.srch-btn svg{width:20px;height:20px}.header-inner{gap:12px}.srch-panel{position:fixed;inset-inline:0;top:76px;z-index:60;display:none;padding:0 14px}.srch-panel.open{display:block}.srch-box{max-width:640px;margin:10px auto 0;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;box-shadow:0 22px 50px rgba(58,34,3,.22);padding:14px}.srch-box form{display:flex;gap:8px}.srch-in{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:12px 14px;border:1.5px solid rgba(84,50,5,.25);border-radius:12px;background:var(--cream);color:var(--brown);direction:rtl}.srch-in:focus{outline:3px solid var(--gold);outline-offset:0}.srch-x{flex:none;width:44px;border:0;border-radius:12px;background:var(--cream-2);color:var(--brown);font-size:1.3rem;cursor:pointer}.srch-res{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-height:55vh;overflow:auto}.srch-res a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--brown);background:var(--cream);border:1px solid var(--line);font-weight:700}.srch-res a:hover,.srch-res a:focus-visible{background:var(--brown);color:#fff}.srch-res small{font-weight:400;opacity:.75;font-size:.82rem;flex:none}.srch-none{padding:12px 6px 4px;color:var(--muted);text-align:center;font-size:.95rem}.srch-none a{color:#1a8f4a;font-weight:700}.pcard{scroll-margin-top:96px}.pcard:target{box-shadow:0 0 0 3px var(--gold),0 18px 44px rgba(58,34,3,.12)}@media (max-width:760px){.srch-panel{top:64px}}
 </style>
-</head>
+<style>
+#mhw{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(40,22,2,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#mhw.open{display:flex}
+#mhw .box{position:relative;width:100%;max-width:400px;background:#fbf6ee;border-radius:22px;padding:28px 22px 22px;text-align:center;border-top:5px solid #c9994d;box-shadow:0 24px 60px rgba(30,16,0,.45);direction:rtl;font-family:inherit;color:#4a2a05}
+#mhw h3{margin:0 0 6px;font-size:1.3rem;color:#4a2a05}
+#mhw p{margin:0 0 16px;line-height:1.8;color:#6b4a1f;font-size:.98rem}
+#mhw ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#mhw li{padding:9px 18px;border-radius:999px;background:#fff;border:1.5px solid #c9994d;font-weight:700;color:#4a2a05}
+#mhw .mnote{font-weight:700;color:#8a5a1a;margin-bottom:18px}
+#mhw button{width:100%;padding:14px;border:0;border-radius:14px;background:#4a2a05;color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+#mhw .x{position:absolute;top:10px;left:10px;width:34px;height:34px;padding:0;border-radius:50%;background:#efe5d6;color:#4a2a05;font-size:1.2rem;line-height:1}
+</style></head>
 <body>
 <a class="skip" href="index.html#main">تخطي للمحتوى</a>
 
@@ -496,5 +507,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")open(false)}
 document.addEventListener("click",function(e){if(p.classList.contains("open")&&!p.contains(e.target)&&!b.contains(e.target))open(false)});
 r.addEventListener("click",function(){open(false)});
 })();</script>
-</body>
+<div id="mhw" role="dialog" aria-modal="true" aria-labelledby="mhwT"><div class="box"><button type="button" class="x" aria-label="إغلاق">&times;</button><h3 id="mhwT">المحوج فيه إيه؟</h3><p>القهوة المحوجة بتتعمل بالإضافات دي:</p><ul><li>قرنفل</li><li>حبهان</li><li>ورد</li><li>جوزة الطيب</li></ul><p class="mnote">تقدر تستغنى عن أي حاجة منهم زي ما تحب.</p><button type="button" class="ok">تمام</button></div></div><script>(function(){var m=document.getElementById("mhw"),lastF=null;function o(){lastF=document.activeElement;m.classList.add("open");m.querySelector(".ok").focus()}function c(){m.classList.remove("open");if(lastF&&lastF.focus)try{lastF.focus()}catch(e){}}
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.type==="radio"&&/^t\d+$/.test(t.name)&&t.value==="m"&&t.checked)o()});
+m.addEventListener("click",function(e){if(e.target===m||e.target.classList.contains("ok")||e.target.classList.contains("x"))c()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open"))c()})})()</script></body>
 </html>
