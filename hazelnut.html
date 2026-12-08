@@ -317,6 +317,17 @@
     *{transition:none!important;animation:none!important}
     html{scroll-behavior:auto}
   }
+
+/* ---- اختيار مكان التوصيل ---- */
+.ship-pick{margin:0 0 26px;max-width:420px}
+.ship-pick .ship-lbl{display:block;font-size:.95rem;font-weight:700;color:var(--brown);margin:0 0 10px}
+.ship-sel{width:100%;padding:14px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:1rem;color:var(--brown);box-shadow:0 2px 8px rgba(58,34,3,.05)}
+.ship-sel:focus{outline:2px solid var(--gold);outline-offset:1px}
+.ship-out{margin:10px 0 0;font-size:.95rem;line-height:1.85;font-weight:700;color:var(--brown)}
+.ship-out.is-idle{font-weight:400;color:var(--muted)}
+.ship-cov{margin:6px 0 0;font-size:.85rem;line-height:1.75;color:var(--muted)}
+.ship-cov:empty{display:none}
+.ship-note{margin:0 0 26px;font-size:.88rem;line-height:1.8;color:var(--muted);max-width:420px}
 </style>
 </head>
 <body>
@@ -431,5 +442,63 @@
 }
 </script>
 
+
+<script>
+(function(){
+  var BASE="عايز أطلب البندق";
+  var G=[
+    {v:'shohadaa',n:'الشهداء',p:null,c:''},
+    {v:'menoufia',n:'المنوفية',p:65,c:'شبين الكوم وكل مدن ومراكز المنوفية ما عدا الشهداء.'},
+    {v:'delta',n:'القاهرة والدلتا',p:75,c:'القاهرة، الجيزة، القليوبية، الإسكندرية، البحيرة، الغربية، كفر الشيخ، الشرقية، دمياط، الدقهلية.'},
+    {v:'canal',n:'القناة',p:90,c:'الإسماعيلية، السويس، بورسعيد.'},
+    {v:'north',n:'شمال الصعيد',p:105,c:'الفيوم، بني سويف، المنيا، أسيوط.'},
+    {v:'south',n:'جنوب الصعيد',p:120,c:'سوهاج، قنا، أسوان، الأقصر، البحر الأحمر.'},
+    {v:'west',n:'مطروح وسيناء',p:130,c:'مطروح، الوادي الجديد، شمال سيناء، جنوب سيناء.'}
+  ];
+  var cur='';
+  function byV(v){for(var i=0;i<G.length;i++){if(G[i].v===v)return G[i];}return null;}
+  function opt(g){return g.p?(g.n+' — '+g.p+' جنيه'):(g.n+' — توصيل عادي');}
+  function line(g){
+    if(!g) return 'اختار مكان التوصيل الأول عشان يظهر الشحن.';
+    if(!g.p) return 'توصيل عادي في الشهداء.';
+    return 'الشحن '+g.p+' جنيه — عن طريق البريد المصري (وصلها)، لأول كيلو. وكل كيلو زيادة +7 جنيه.';
+  }
+  function apply(a){
+    var g=byV(cur);
+    var msg=BASE+(g?' — التوصيل: '+g.n+(g.p?' (الشحن '+g.p+' جنيه)':''):'');
+    a.setAttribute('href','https://wa.me/201503345193?text='+encodeURIComponent(msg));
+  }
+  function refresh(){
+    var g=byV(cur);
+    var w=document.querySelector('.ship-pick');
+    if(w){
+      w.querySelector('.ship-sel').value=cur||'';
+      var o=w.querySelector('.ship-out');
+      o.textContent=line(g);
+      o.className='ship-out'+(g?'':' is-idle');
+      w.querySelector('.ship-cov').textContent=(g&&g.c)?('بتشمل: '+g.c):'';
+    }
+    document.querySelectorAll('a[href*="wa.me/201503345193"]').forEach(apply);
+  }
+  var sec=document.querySelector('section.products')||document.querySelector('main');
+  if(sec&&!document.querySelector('.ship-pick')){
+    var anchor=sec.querySelector('.head')||sec.firstElementChild;
+    var wrap=document.createElement('div'); wrap.className='ship-pick';
+    var lab=document.createElement('label'); lab.className='ship-lbl'; lab.setAttribute('for','ship-main'); lab.textContent='محتاج التوصيل فين؟';
+    var sel=document.createElement('select'); sel.className='ship-sel'; sel.id='ship-main';
+    var ph=document.createElement('option'); ph.value=''; ph.textContent='اختار المكان'; sel.appendChild(ph);
+    G.forEach(function(g){ var o=document.createElement('option'); o.value=g.v; o.textContent=opt(g); sel.appendChild(o); });
+    var out=document.createElement('p'); out.className='ship-out is-idle';
+    var cov=document.createElement('p'); cov.className='ship-cov';
+    wrap.appendChild(lab); wrap.appendChild(sel); wrap.appendChild(out); wrap.appendChild(cov);
+    if(anchor&&anchor.nextSibling){ anchor.parentNode.insertBefore(wrap, anchor.nextSibling); }
+    else { sec.appendChild(wrap); }
+    var note=document.createElement('div'); note.innerHTML="<p class=\"ship-note\">الشحن عن طريق البريد المصري (وصلها)، لأول كيلو، وكل كيلو زيادة +7 جنيه.<br>ولو الشحن لمحافظات أو لأي مكان في المنوفية غير شبين الكوم والشهداء، لازم تبعت قيمة الشحن كعربون جدية عشان الأوردر يتشحن.</p>";
+    wrap.parentNode.insertBefore(note.firstChild, wrap.nextSibling);
+  }
+  document.addEventListener('change',function(e){ if(e.target&&e.target.className==='ship-sel'){ cur=e.target.value; refresh(); } });
+  refresh();
+})();
+</script>
 </body>
 </html>
